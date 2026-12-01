@@ -29,7 +29,7 @@
     var html = DATA.lookbook.map(function (p, i) {
       var item =
         '<article class="look" id="piesa-' + esc(p.id) + '">' +
-          '<div class="look__frame">' +
+          '<div class="look__frame"' + (p.raport ? ' style="--ar: ' + esc(p.raport) + '"' : "") + ">" +
             '<img src="' + esc(p.imagine) + '" alt="' + esc(p.alt) + '" width="' + p.latime + '" height="' + p.inaltime + '" loading="lazy" decoding="async">' +
           "</div>" +
           '<div class="look__body">' +
@@ -42,7 +42,7 @@
             "</a>" +
           "</div>" +
         "</article>";
-      if (i === 4) {
+      if (i === DATA.lookbook.length - 1) {
         item +=
           '<div class="lookbook__quote">' +
             "<blockquote>Nu există două piese identice, pentru că nu există două femei identice.</blockquote>" +
@@ -280,13 +280,35 @@
       targets.forEach(function (el) { el.classList.add("is-visible", "rv-done"); io.unobserve(el); });
     }
     window.addEventListener("beforeprint", revealAll);
-    setTimeout(function () {
-      targets.forEach(function (el) {
-        if (el.classList.contains("is-visible")) return;
-        var r = el.getBoundingClientRect();
-        if (r.bottom < 0) { el.classList.add("is-visible", "rv-done"); io.unobserve(el); } // deja depășit
+
+    // verificare de rezervă, independentă de observer (dispozitive lente, tab-uri
+    // în fundal, salturi la ancoră): după ce derularea se oprește, tot ce e deja
+    // în ecran sau deasupra lui apare, în ordine, cu același decalaj
+    var sweepTimer = null;
+    function sweep() {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var due = targets.filter(function (el) {
+        if (el.classList.contains("is-visible")) return false;
+        return el.getBoundingClientRect().top < vh * 0.92;
       });
-    }, 4000);
+      due.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+      due.forEach(function (el, i) {
+        var above = el.getBoundingClientRect().bottom < 0;
+        show(el, above ? 0 : i * STAGGER);
+        io.unobserve(el);
+      });
+      if (targets.every(function (el) { return el.classList.contains("is-visible"); })) {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+      }
+    }
+    function onScroll() {
+      clearTimeout(sweepTimer);
+      sweepTimer = setTimeout(sweep, 180);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    setTimeout(sweep, 1200);
   }
 
   /* ---------- pornire ---------- */

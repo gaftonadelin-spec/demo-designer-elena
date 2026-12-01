@@ -339,36 +339,37 @@ h1, h2, h3, p { margin: 0; }
   max-width: var(--maxw); margin: 0 auto;
   padding: var(--sp-4) var(--gutter) var(--sp-7);
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(2rem, 5vw, 6rem);
+  /* coloana foto urmează proporția verticală a fotografiei de podium,
+     ca modelul și ținuta să se vadă integral */
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 6vw, 7rem);
   align-items: end;
 }
 
-.hero__text { padding-bottom: clamp(1rem, 6vh, 5rem); }
+.hero__text { padding-bottom: clamp(2rem, 9vh, 6.5rem); max-width: 40rem; }
 .hero__title { font-size: var(--fs-2xl); }
 .hero__title em { display: block; color: var(--accent-deep); }
 :root[data-theme="dark"] .hero__title em { color: var(--accent); }
 
-.hero__lead {
-  margin-top: var(--sp-4);
-  max-width: 26rem;
-  font-size: var(--fs-md);
-  color: var(--text-muted);
-  line-height: 1.7;
+.hero__cta {
+  margin-top: clamp(2.5rem, 5vh, 3.75rem);
+  padding-top: clamp(1.75rem, 3.5vh, 2.5rem);
+  border-top: var(--hair) solid var(--border);
+  max-width: 34rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4);
 }
-.hero__cta { margin-top: var(--sp-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
 
-.hero__media { position: relative; }
+.hero__media { position: relative; display: grid; }
 .hero__frame {
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  max-height: calc(100vh - 140px);
-  max-height: calc(100dvh - 140px);
-  min-height: 520px;
-  width: 100%;
+  aspect-ratio: 927 / 1394;
+  height: clamp(480px, min(calc(100vh - 140px), 60vw), 900px);
+  height: clamp(480px, min(calc(100dvh - 140px), 60vw), 900px);
+  width: auto;
   background: var(--bg-alt);
 }
-.hero__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hero__frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.hero__media .caption { width: 0; min-width: 100%; }
 
 .caption {
   margin-top: 0.85rem;
@@ -427,23 +428,22 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .look { position: relative; }
+/* 4 creații în două coloane asimetrice, decalate ca într-o revistă */
 .look:nth-child(1) { grid-column: 1 / 7; }
 .look:nth-child(2) { grid-column: 8 / 12; margin-top: clamp(4rem, 14vw, 13rem); }
-.look:nth-child(3) { grid-column: 1 / 5; }
-.look:nth-child(4) { grid-column: 5 / 9; margin-top: clamp(2rem, 7vw, 7rem); }
-.look:nth-child(5) { grid-column: 9 / 13; margin-top: clamp(4rem, 14vw, 14rem); }
-.lookbook__quote { grid-column: 1 / 6; align-self: center; }
-.look:nth-child(7) { grid-column: 7 / 12; }
+.look:nth-child(3) { grid-column: 2 / 7; }
+.look:nth-child(4) { grid-column: 8 / 13; margin-top: clamp(3rem, 10vw, 9rem); }
+.lookbook__quote { grid-column: 2 / 9; }
 
 .look__frame {
   display: block;
   overflow: hidden;
   background: var(--bg-alt);
   border: var(--hair) solid var(--card-border);
-  aspect-ratio: 3 / 4;
+  aspect-ratio: var(--ar, 3 / 4);
 }
 .look__frame img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
+  width: 100%; height: 100%; object-fit: cover; object-position: center top;
   transition: transform var(--t-slow) var(--ease-out);
 }
 .look:hover .look__frame img { transform: scale(1.025); }
@@ -507,11 +507,11 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .story__media { position: relative; padding-bottom: clamp(3rem, 8vw, 7rem); }
-.story__main { width: 82%; aspect-ratio: 4 / 5; overflow: hidden; border: var(--hair) solid var(--card-border); }
-.story__main img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.story__main { width: 72%; aspect-ratio: 4 / 5; overflow: hidden; border: var(--hair) solid var(--card-border); }
+.story__main img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .story__detail {
   position: absolute; right: 0; bottom: 0;
-  width: 38%; aspect-ratio: 3 / 4; overflow: hidden;
+  width: 33%; aspect-ratio: 3 / 4; overflow: hidden;
   border: clamp(6px, 0.8vw, 12px) solid var(--bg-alt);
   outline: var(--hair) solid var(--card-border);
   outline-offset: -1px;
@@ -748,16 +748,16 @@ body.has-drawer { overflow: hidden; }
     gap: var(--sp-4);
   }
   .hero__media { order: -1; margin: 0 calc(var(--gutter) * -1); }
-  .hero__frame { aspect-ratio: 4 / 5; max-height: 58vh; max-height: 58svh; min-height: 0; }
+  .hero__frame { width: 100%; height: auto; aspect-ratio: 927 / 1394; max-height: 82vh; max-height: 82svh; }
   .caption { padding: 0 var(--gutter); }
-  .hero__text { padding-bottom: 0; }
+  .hero__text { padding-bottom: 0; max-width: none; }
+  .hero__cta { max-width: none; }
 
   /* lookbook: 2 coloane decalate */
   .lookbook__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-6); }
   .look:nth-child(n), .lookbook__quote { grid-column: auto; margin-top: 0; }
   .look:nth-child(even) { margin-top: var(--sp-7); }
-  .lookbook__quote { grid-column: 2; padding: var(--sp-2) 0; }
-  .look:nth-child(7) { grid-column: 1 / -1; width: 70%; margin-left: auto; margin-top: 0; }
+  .lookbook__quote { grid-column: 1 / -1; padding: var(--sp-2) 0; max-width: 36rem; }
 
   /* poveste */
   .story { grid-template-columns: 1fr; }
@@ -801,10 +801,9 @@ body.has-drawer { overflow: hidden; }
   .look:nth-child(n) { width: 100%; margin-left: 0; }
   .look:nth-child(3n+2) { width: 86%; margin-left: auto; }
   .look:nth-child(3n) { width: 86%; }
-  .look__frame { aspect-ratio: 4 / 5; }
 
-  .story__main { width: 88%; }
-  .story__detail { width: 44%; }
+  .story__main { width: 74%; }
+  .story__detail { width: 37%; }
 
   .steps__list { grid-template-columns: 1fr; }
   .step, .step + .step, .step:nth-child(even) {

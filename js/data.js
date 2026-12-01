@@ -4,64 +4,44 @@
 window.ATELIER_DATA = {
   lookbook: [
     {
-      id: "seara",
-      categorie: "Rochii de seară & eveniment",
-      nume: "Rochia Prună",
-      material: "Crep de mătase naturală",
-      nota: "Umeri goi, talie marcată și o cădere fluidă până la glezne.",
-      imagine: "./assets/img/look-rochie-seara.jpg",
-      alt: "Femeie într-o rochie de seară prună cu umerii goi, privind în lateral",
-      latime: 900, inaltime: 1282
+      id: "structura-contrast",
+      categorie: "Colecție capsulă & zi",
+      nume: "Set „Structură & Contrast”",
+      material: "In dens nisipiu & stofă pământie",
+      nota: "Jachetă scurtă cu linie arhitecturală și umeri ușor structurați, completată de o fustă midi în ton maro pământiu cu inserții grafice în contrast.",
+      imagine: "./assets/img/creatie-1-web.jpg",
+      alt: "Model cu părul lung și ondulat, purtând o jachetă scurtă nisipie și o fustă midi maro, ținând un buchet de trestie uscată",
+      latime: 1174, inaltime: 1563, raport: "3 / 4"
     },
     {
-      id: "in",
-      categorie: "Ținute de zi din materiale naturale",
-      nume: "Rochia de vară",
-      material: "In spălat",
-      nota: "Croială lejeră, mâneci scurte, cordon din același material.",
-      imagine: "./assets/img/look-rochie-in.jpg",
-      alt: "Femeie cu pălărie de paie purtând o rochie lungă din in, culoarea piersicii",
-      latime: 900, inaltime: 1350
+      id: "drapaj-avangardist",
+      categorie: "Piese unicat & avangardă",
+      nume: "Ținută „Drapaj Avangardist”",
+      material: "Țesătură naturală texturată & aplicații manuale",
+      nota: "Piesă superioară cu volum amplu și detalii franjurate pe umăr, marcată în talie printr-o panglică neagră, purtată peste o fustă lungă lejeră.",
+      imagine: "./assets/img/creatie-2-web.jpg",
+      alt: "Model așezat pe un taburet, în ținută ivorie cu volum amplu, detalii franjurate pe umăr și panglică neagră în talie",
+      latime: 1171, inaltime: 1570, raport: "3 / 4"
     },
     {
-      id: "palton",
-      categorie: "Costume & sacouri croite pe măsură",
-      nume: "Paltonul Pudră",
-      material: "Stofă de lână & cașmir",
-      nota: "Linie dreaptă, revere fine, căptușeală din vâscoză.",
-      imagine: "./assets/img/look-palton.jpg",
-      alt: "Femeie într-un palton lung roz pudrat, sub arcadele unei clădiri vechi",
-      latime: 900, inaltime: 1350
+      id: "espresso-relief",
+      categorie: "Apariții de seară & statement",
+      nume: "Ansamblu „Espresso & Relief”",
+      material: "Stofă fluidă maro-espresso & benzi în relief",
+      nota: "Costum din două piese cu mâneci ample, aplicații liniare texturate în relief și brâu lat ce definește silueta, alături de pantaloni largi cu inserții contrastante.",
+      imagine: "./assets/img/creatie-3-web.jpg",
+      alt: "Model în costum maro-espresso cu mâneci ample, benzi în relief și brâu lat, lângă o umbrelă neagră și ramuri uscate",
+      latime: 1176, inaltime: 1160, raport: "1 / 1"
     },
     {
-      id: "volane",
-      categorie: "Piese unicat pentru momente speciale",
-      nume: "Bluza Nor",
-      material: "Organza de mătase",
-      nota: "Mâneci voluminoase și volane cusute manual, piesă unicat.",
-      imagine: "./assets/img/look-volane.jpg",
-      alt: "Femeie într-o bluză din organza cu mâneci voluminoase, pe un câmp auriu",
-      latime: 900, inaltime: 1353
-    },
-    {
-      id: "camasa",
-      categorie: "Costume & sacouri croite pe măsură",
-      nume: "Cămașa cu fundă",
-      material: "Poplin de bumbac & crep de lână",
-      nota: "Cămașă albă cu fundă subțire, fustă cu talie înaltă și nasturi.",
-      imagine: "./assets/img/look-camasa-fusta.jpg",
-      alt: "Femeie în cămașă albă cu fundă neagră și fustă neagră cu talie înaltă",
-      latime: 900, inaltime: 1200
-    },
-    {
-      id: "catifea",
-      categorie: "Ținute de zi din materiale naturale",
-      nume: "Rochia Bordeaux",
-      material: "Catifea reiată de bumbac",
-      nota: "Guler de cămașă, nasturi îmbrăcați, fustă plisată sub talie.",
-      imagine: "./assets/img/look-catifea.jpg",
-      alt: "Femeie zâmbind, într-o rochie bordeaux din catifea reiată cu guler",
-      latime: 900, inaltime: 1204
+      id: "linie-contemporana",
+      categorie: "Linie contemporană • unisex",
+      nume: "Costum „Linie Contemporană”",
+      material: "Bumbac structurat nisipiu & detalii geometrice",
+      nota: "Jachetă tip kimono lejeră cu rever contrastant și panglici libere, asortată cu pantaloni largi cu decupaje geometrice sculpturale în ton închis.",
+      imagine: "./assets/img/creatie-4-web.jpg",
+      alt: "Model bărbat așezat pe un scaun înalt, în costum nisipiu tip kimono cu rever închis și pantaloni largi cu decupaje geometrice",
+      latime: 1172, inaltime: 1164, raport: "1 / 1"
     }
   ],
 

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ELENA • Atelier de Design Vestimentar</title>
+  <meta name="description" content="Haine create pe măsura ta, în atelierul Elenei: rochii de seară, ținute din materiale naturale, sacouri croite și piese unicat, pe bază de programare.">
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12100F" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="ELENA • Atelier de Design Vestimentar">
+  <meta property="og:description" content="Haine create pe măsura ta, cu atenție la fiecare detaliu.">
+  <meta property="og:image" content="./assets/img/hero-rochie-rosie.jpg">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/img/hero-rochie-rosie.jpg">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <script>
+    /* Aplică tema salvată înainte de randare, ca să nu clipească pagina */
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("elena-tema"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#continut">Sari la conținut</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="sus">
+    <div class="header__inner">
+      <a class="logo" href="#sus" aria-label="ELENA, Atelier de Design Vestimentar — începutul paginii">
+        <span class="logo__name">ELENA</span>
+        <span class="logo__sub">Atelier de Design Vestimentar</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navigație principală">
+        <ul class="nav__list">
+          <li><a href="#creatii">Creații</a></li>
+          <li><a href="#poveste">Povestea Mea</a></li>
+          <li><a href="#cum-lucram">Cum Lucrăm</a></li>
+          <li><a href="#programare">Programare</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Comută între modul de zi și modul de seară">
+          <span data-theme-label>Seară</span>
+        </button>
+        <a class="btn btn--outline header__cta" data-wa="programare" href="#programare">Programează o vizită</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" data-menu-toggle>
+          <span class="menu-toggle__label">Meniu</span>
+          <span class="menu-toggle__lines" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="continut">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" aria-labelledby="hero-titlu">
+      <div class="hero__text">
+        <p class="kicker">Colecții capsulă &amp; creații bespoke</p>
+        <h1 class="hero__title" id="hero-titlu">
+          Haine create pe măsura ta, <em>cu atenție la fiecare detaliu.</em>
+        </h1>
+        <p class="hero__lead">Fiecare piesă prinde contur în atelier, pornind de la silueta, personalitatea și povestea ta.</p>
+        <div class="hero__cta">
+          <a class="btn btn--solid" data-wa="programare" href="#programare">Programează o vizită în atelier</a>
+          <a class="link-line" href="#creatii">Vezi creațiile</a>
+        </div>
+      </div>
+
+      <figure class="hero__media">
+        <div class="hero__frame">
+          <img src="./assets/img/hero-rochie-rosie.jpg" width="1400" height="1681"
+               alt="Femeie purtând o rochie lungă roșie din mătase, cu fusta în mișcare, în lumină naturală"
+               fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="caption">Rochia „Aurora” — mătase naturală, creată pe comandă</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 2. LOOKBOOK ============ -->
+    <section class="section lookbook" id="creatii" aria-labelledby="creatii-titlu">
+      <div class="section__head">
+        <p class="kicker">Lookbook</p>
+        <h2 class="section__title" id="creatii-titlu">Creațiile mele</h2>
+        <p class="section__intro">Câteva dintre piesele care au plecat din atelier în ultimele sezoane. Fiecare a fost croită pentru o singură persoană; le poți folosi ca punct de plecare pentru a ta.</p>
+      </div>
+      <div class="lookbook__grid" data-lookbook>
+        <!-- generat din js/data.js -->
+      </div>
+      <noscript><p class="section__intro">Activează JavaScript pentru a vedea galeria.</p></noscript>
+    </section>
+
+    <!-- ============ 3. POVESTEA ============ -->
+    <section class="section story" id="poveste" aria-labelledby="poveste-titlu">
+      <div class="story__media">
+        <figure class="story__main">
+          <img src="./assets/img/atelier-elena.jpg" width="1200" height="1760" loading="lazy" decoding="async"
+               alt="Designer vestimentar lucrând la mașina de cusut, într-un atelier luminos plin de țesături">
+        </figure>
+        <figure class="story__detail">
+          <img src="./assets/img/atelier-detaliu.jpg" width="900" height="1350" loading="lazy" decoding="async"
+               alt="Mâini ghidând țesătura sub piciorușul unei mașini de cusut profesionale">
+        </figure>
+      </div>
+
+      <div class="story__text">
+        <p class="kicker">Despre mine</p>
+        <h2 class="section__title" id="poveste-titlu">Omul din spatele <em>mașinii de cusut</em></h2>
+        <div class="prose">
+          <p class="dropcap">Sunt Elena. Am învățat să cos pe mașina bunicii, din resturi de stofă pe care nimeni nu le mai voia. De atunci, nu m-am mai putut despărți de mirosul de in proaspăt călcat și de foșnetul mătăsii.</p>
+          <p>Lucrez aproape numai cu țesături naturale: in, mătase, lână, bumbac. Îmi plac pentru că respiră, îmbătrânesc frumos și se mulează pe corp cu fiecare purtare. Croiala o gândesc pentru silueta ta, nu pentru un manechin, așa că o rochie poate să pună în valoare umerii, să alungească linia sau doar să te lase să respiri liber.</p>
+          <p>Cel mai frumos moment rămâne proba finală, când cineva se privește în oglindă și își îndreaptă umerii. Pentru clipa aceea lucrez.</p>
+        </div>
+        <p class="signature">Elena</p>
+      </div>
+    </section>
+
+    <!-- ============ 4. CUM LUCRĂM ============ -->
+    <section class="section steps" id="cum-lucram" aria-labelledby="pasi-titlu">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="kicker">Cum funcționează o comandă</p>
+          <h2 class="section__title" id="pasi-titlu">Patru pași simpli, <em>fără grabă</em></h2>
+        </div>
+        <p class="section__intro">De la prima discuție până la ultima probă trec, de obicei, între trei și șase săptămâni. Tu vii doar la întâlniri; restul se întâmplă în atelier.</p>
+      </div>
+      <ol class="steps__list" data-steps>
+        <!-- generat din js/data.js -->
+      </ol>
+    </section>
+
+    <!-- ============ 5. INVITAȚIE ============ -->
+    <section class="invite" id="programare" aria-labelledby="programare-titlu">
+      <div class="invite__inner">
+        <div class="invite__lead">
+          <p class="kicker kicker--light">Invitație în atelier</p>
+          <h2 class="invite__title" id="programare-titlu">Timpul petrecut în atelier este <em>doar al tău.</em></h2>
+          <p class="invite__text">Primesc o singură persoană pe rând, pe bază de programare, ca să avem liniștea de a vorbi, de a încerca și de a alege fără grabă. Scrie-mi pe WhatsApp și găsim împreună o oră potrivită.</p>
+          <a class="btn btn--light" data-wa="programare" href="#programare">Programează o vizită în atelier (WhatsApp)</a>
+        </div>
+
+        <dl class="invite__info">
+          <div class="info-block">
+            <dt>Program orientativ</dt>
+            <dd><ul class="hours" data-program></ul></dd>
+          </div>
+          <div class="info-block">
+            <dt>Atelier</dt>
+            <dd>
+              <address data-adresa></address>
+              <a class="link-line link-line--light" data-maps href="#" target="_blank" rel="noopener">Vezi pe hartă</a>
+            </dd>
+          </div>
+          <div class="info-block">
+            <dt>Contact</dt>
+            <dd>
+              <a class="link-line link-line--light" data-wa="programare" data-telefon href="#programare">WhatsApp</a><br>
+              <a class="link-line link-line--light" data-instagram href="#" target="_blank" rel="noopener">Instagram</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="logo__name">ELENA</span>
+        <span class="logo__sub">Atelier de Design Vestimentar</span>
+      </div>
+      <nav class="footer__nav" aria-label="Link-uri rapide">
+        <a href="#creatii">Creații</a>
+        <a href="#poveste">Povestea Mea</a>
+        <a href="#cum-lucram">Cum Lucrăm</a>
+        <a href="#programare">Programare</a>
+      </nav>
+      <div class="footer__social">
+        <a data-instagram href="#" target="_blank" rel="noopener">Instagram</a>
+        <a data-wa="programare" href="#programare">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer__base">
+      <p>© <span data-year></span> ELENA Atelier. Toate drepturile rezervate.</p>
+      <button class="footer__discreet" type="button" data-drawer-open aria-haspopup="dialog" aria-controls="retusuri">Servicii complementare de croitorie și retușuri</button>
+    </div>
+  </footer>
+
+  <!-- ============ DRAWER RETUȘURI ============ -->
+  <dialog class="drawer" id="retusuri" aria-labelledby="retusuri-titlu">
+    <div class="drawer__panel">
+      <button class="drawer__close" type="button" data-drawer-close>Închide</button>
+      <p class="kicker">Servicii complementare</p>
+      <h2 class="drawer__title" id="retusuri-titlu">Croitorie &amp; retușuri fine</h2>
+      <p>Pe lângă creațiile pe comandă, atelierul face și ajustări atente pentru piesele pe care le ai deja: tivuri, strâmtări, înlocuiri de fermoare, ajustarea taliei sau a lungimii mânecilor.</p>
+      <p>Lucrăm și textile de interior pe măsură: perdele, draperii, fețe de pernă și fețe de masă, din in și bumbac.</p>
+      <p class="drawer__note">Pe bază de programare, în funcție de disponibilitatea atelierului.</p>
+      <a class="btn btn--outline" data-wa="retusuri" href="#programare">Scrie-ne pe WhatsApp</a>
+    </div>
+  </dialog>
+
+  <!-- ============ BARĂ MOBIL ============ -->
+  <div class="mobile-bar" data-mobile-bar>
+    <a class="btn btn--solid btn--block" data-wa="programare" href="#programare">Programează o vizită în atelier</a>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -321,8 +321,8 @@
   initDrawer();
   initReveal();
 
-  var heroImg = $(".hero__frame img");
-  function loaded() { requestAnimationFrame(function () { root.classList.add("is-loaded"); }); }
-  if (!heroImg || heroImg.complete) loaded();
-  else { heroImg.addEventListener("load", loaded); heroImg.addEventListener("error", loaded); setTimeout(loaded, 2500); }
+  // hero-ul pornește imediat, fără să aștepte descărcarea fotografiei
+  // (imaginea e preîncărcată din <head> și se afișează progresiv)
+  void root.offsetWidth; // fixează starea inițială, apoi pornește tranziția
+  root.classList.add("is-loaded");
 })();

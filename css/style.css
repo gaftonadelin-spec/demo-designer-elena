@@ -719,6 +719,25 @@ body.has-drawer { overflow: hidden; }
   .header__cta { display: none; }
 }
 
+/* Hero pe ecrane înguste (windowed mode, tabletă, telefon):
+   textul primul, fotografia imediat dedesubt, încadrată integral
+   la proporția ei naturală, ca un card din „Creațiile mele”. */
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: var(--sp-4); padding-bottom: var(--sp-6);
+    gap: var(--sp-5);
+  }
+  .hero__text { padding-bottom: 0; max-width: none; }
+  .hero__cta { max-width: none; }
+  .hero__media { width: 100%; max-width: 520px; }
+  .hero__frame {
+    width: 100%; max-width: none;
+    height: auto; max-height: none;
+    aspect-ratio: 927 / 1394;
+  }
+}
+
 @media (max-width: 900px) {
   /* header */
   .menu-toggle { display: inline-flex; }
@@ -740,18 +759,6 @@ body.has-drawer { overflow: hidden; }
   }
   .nav__list a::after { display: none; }
   .header__actions { gap: var(--sp-2); }
-
-  /* hero */
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: 0; padding-bottom: var(--sp-6);
-    gap: var(--sp-4);
-  }
-  .hero__media { order: -1; margin: 0 calc(var(--gutter) * -1); }
-  .hero__frame { width: 100%; max-width: 600px; height: auto; aspect-ratio: 927 / 1394; max-height: 82vh; max-height: 82svh; margin: 0 auto; }
-  .caption { padding: 0 var(--gutter); }
-  .hero__text { padding-bottom: 0; max-width: none; }
-  .hero__cta { max-width: none; }
 
   /* lookbook: 2 coloane decalate */
   .lookbook__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-6); }
